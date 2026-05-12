@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <time.h>
-
+#include <omp.h>
 // =========================================================
 // FUNCTION PROTOTYPE
 // =========================================================
@@ -43,6 +43,7 @@ void sparse_multiply(
     }
     *out_nnz = n;
     // Multiply 
+    #pragma omp parallel for
     for (int i = 0;i<rows;++i){
         double sum = 0;
         for(int k = row_ptrs[i];k<row_ptrs[i+1];++k){
